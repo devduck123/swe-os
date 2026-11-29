@@ -12,7 +12,7 @@ A trust boundary is any line where data crosses from something you don't control
 
 ## Easy to miss
 
-- **Logged in isn't allowed.** If a page checks that someone's signed in, then loads `/invoices/8f3a` by ID, any user can read any invoice by changing the URL. Put the owner in the query itself, and answer 404 for both "doesn't exist" and "not yours".
+- **Logged in doesn't mean allowed.** If a page checks that someone's signed in, then loads `/invoices/8f3a` by ID, any user can read any invoice by changing the URL. Put the owner in the query itself, and answer 404 for both "doesn't exist" and "not yours".
 - **Identity comes from the session, never the request.** A `userId` or `role` in the body is whatever the caller typed. Read the user from the session, the sign-in your auth library verifies, and the role from your database.
 - **A function the browser can call is a public endpoint.** It looks like a function call, but the framework gives it an address anyone can reach. A check in the page or in middleware, code that runs before pages, doesn't cover it. Check inside the function.
 - **Copying the whole request into an update hands out admin.** The form sends name and bio, but someone can add `role`. Name the fields you accept.
