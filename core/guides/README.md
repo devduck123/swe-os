@@ -29,7 +29,7 @@ The stops follow the lifecycle of real work. Each stage is a few stops.
 
 9. [Local first, then managed services](local-first-then-managed.md): run everything on your laptop on day one, then add free tiers one service at a time.
 10. [What a complete frontend feature includes](complete-frontend-features.md): why "matches the screenshot" isn't done.
-11. [Accessibility in practice](accessibility-in-practice.md): keyboards, screen readers, zoom, and the five-minute check.
+11. [Accessibility in practice](accessibility-in-practice.md): keyboards, screen readers, focus, and what automated checkers miss.
 12. [AI features in production](ai-features-in-production.md): untrusted output, prompt injection, cost, and quality you can measure.
 13. [Secrets and safety when agents write your code](secrets-and-agent-safety.md): keeping keys, data, and your bill out of trouble.
 14. [Running several agents at once](several-agents.md): worktrees, ports, migrations, session cost, and your review queue.
@@ -50,7 +50,7 @@ The stops follow the lifecycle of real work. Each stage is a few stops.
 ### Operate
 
 22. [Knowing it broke before your users do](knowing-it-broke.md): the smallest observability setup that actually helps.
-23. [When production breaks anyway](when-production-breaks.md): stop the damage, debug from evidence, and restore from backups you've tested.
+23. [When production breaks anyway](when-production-breaks.md): stop the damage first, and restore from a backup you've tested.
 24. [Performance and cost](performance-and-cost.md): measure first, then fix the bottleneck you actually have.
 
 ### Improve
