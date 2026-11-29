@@ -5,24 +5,40 @@ import Duck from '../components/brand/Duck.astro';
 
 <StarlightPage frontmatter={{ title: 'Page not found', template: 'splash' }}>
   <div class="not-found">
-    <Duck size={96} class="not-found__logo" />
-    <p>
-      This page doesn't exist. Maybe it was deferred, or maybe it was never
-      planned. Search above, or head back to the start.
+    <Duck size={150} pose="lost" alive class="not-found__duck" />
+    <p class="not-found__lede">
+      Even the duck can't find this one. The link may be old, or the page may
+      have moved.
     </p>
-    <p>
-      <a href="/">Go home</a> · <a href="/guides/">Browse the guides</a>
+    <p class="not-found__links">
+      <a href="/guides/">Back to the track</a> · <a href="/">Home</a>
     </p>
+    <p class="not-found__hint">Or search above.</p>
   </div>
 </StarlightPage>
 
 <style>
   .not-found {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
     text-align: center;
-    max-width: 32rem;
-    margin: 2rem auto;
+    max-width: 30rem;
+    margin: 1rem auto 3rem;
   }
-  .not-found :global(.not-found__logo) {
-    transform: rotate(-12deg);
+  .not-found :global(.not-found__duck) {
+    margin-bottom: 0.5rem;
+  }
+  .not-found p {
+    margin: 0;
+  }
+  .not-found__lede {
+    font-size: var(--sl-text-lg);
+  }
+  .not-found__links {
+    font-weight: 600;
+  }
+  .not-found__hint {
+    color: var(--sl-color-gray-3);
   }
 </style>

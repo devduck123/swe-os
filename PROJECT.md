@@ -8,6 +8,7 @@ What's in it:
 
 - The 27-stop track, rewritten in November as short pages of what people and agents miss: about 11,000 words with no code, down from 36,000 with 64 code blocks. Tommy found the old version too much, a lesson plan instead of judgment. He reviewed every stop between November 18 and 22: misses lead with what users see, agent prompts are one question, and each How I do it line is what he actually does.
 - The About me pages every task reads, reviewed by Tommy between November 25 and 28. Agents treat his stack as background, slow down where he's new, and don't invent his habits.
+- The site, reviewed by Tommy from the landing page to the stop pages, with a lost duck on the 404.
 - Eight skills and 20 concerns, used from the site, a local clone, or the Claude Code plugin. Projects pin a version.
 - A project template that keeps the tracker, the design and its costs, brand art, and big decisions in the repo, and Tommy's design taste for every UI.
 - Evals that met the bar in round 6 (October 16): SWE OS tied or won every scenario, with no serious flaws of its own, and was much stronger at verifying its work. It cost about 2× the tokens then. The guidance has grown about 30% since, and the November UI rounds cost 3 to 6× ($2.32 vs $0.63 on the plant app, $2.77 vs $0.49 on Clipjar). The full suite hasn't been rerun since. See [evals](evals/README.md#results-so-far).
@@ -16,10 +17,9 @@ What's in it:
 
 ## Next
 
-1. **Tommy finishes the landing page.** The redesign shipped in v0.6.0. The hero is reviewed: new copy, and the duck and its robot agent sharing a book on the dock. The two sections below it, the trail, and the stop pages are reviewed too. Then the 404 and empty states get poses.
-2. **Real use.** In November, a coming-soon page for a desktop tool was built by Claude Code over seven PRs and by Codex in two rounds. SWE OS made both reliable, but every taste and product call came from Tommy, and v0.6.0 shipped what the two build records taught. It moved to v0.8.0 on 2026-11-15, which fixed a stale social card description. Next: build its next real piece, the app's release setup, which tests the Desktop apps page. Then build something with data and accounts. Audit each one the same way.
-3. **Real readers.** The site now meets the Launch concern: a social card on every page, `robots.txt` pointing at the sitemap, previews kept out of search, and analytics in production builds. Tommy turns on Web Analytics in the Vercel dashboard, then shares the site with a few people who build with AI.
-4. **When evals resume.** They're paused for budget as of 2026-11-15, since a round costs $25 to $55. First comes the full suite at the current version, with a third arm that gets only a short "verify it, test a failure path, keep it small" prompt. Then the UI and feature scenarios again with build-feature's self-critique removed. After that: `learn`'s catch-up and own-a-piece evals, trimming the concerns README and the rules, and a rerun on each new model, deleting guidance that stops helping.
+1. **Real use.** In November, a coming-soon page for a desktop tool was built by Claude Code over seven PRs and by Codex in two rounds. SWE OS made both reliable, but every taste and product call came from Tommy, and v0.6.0 shipped what the two build records taught. It moved to v0.8.0 on 2026-11-15, which fixed a stale social card description. Next: build its next real piece, the app's release setup, which tests the Desktop apps page. Then build something with data and accounts. Audit each one the same way.
+2. **Real readers.** The site now meets the Launch concern: a social card on every page, `robots.txt` pointing at the sitemap, previews kept out of search, and analytics in production builds. Tommy turns on Web Analytics in the Vercel dashboard, then shares the site with a few people who build with AI.
+3. **When evals resume.** They're paused for budget as of 2026-11-15, since a round costs $25 to $55. First comes the full suite at the current version, with a third arm that gets only a short "verify it, test a failure path, keep it small" prompt. Then the UI and feature scenarios again with build-feature's self-critique removed. After that: `learn`'s catch-up and own-a-piece evals, trimming the concerns README and the rules, and a rerun on each new model, deleting guidance that stops helping.
 
 ## Decisions
 

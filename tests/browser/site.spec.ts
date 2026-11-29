@@ -10,6 +10,7 @@ const pages = [
   '/principles/',
   '/skills/',
   '/skills/build-feature/',
+  '/no-such-page/',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {
@@ -169,6 +170,16 @@ test("a stop shows Tommy's note and a duck that hands you the prompt", async ({
   expect(copied).toBe(
     'What happens in this app if a call to another service never answers, or runs twice?',
   );
+});
+
+test('a missing page says so, with a lost duck and a way back', async ({
+  page,
+}) => {
+  const response = await page.goto('/no-such-page/');
+  expect(response?.status()).toBe(404);
+  await expect(page.locator('svg.duck[data-pose="lost"]')).toBeVisible();
+  await page.getByRole('link', { name: 'Back to the track' }).click();
+  await expect(page).toHaveURL(/\/guides\/$/);
 });
 
 test('a stop Tommy has not reviewed says so', async ({ page }) => {
