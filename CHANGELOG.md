@@ -4,6 +4,10 @@ Projects pin a version in their `AGENTS.md`. Check here before moving to a new o
 
 ## Unreleased
 
+## v0.11.0 (2026-11-28)
+
+Tommy reviewed the About me pages and the rest of the site. Agents treat his stack as background, slow down where he's new, and don't invent his habits or claim more than they know. Every agent prompt on the track is now one question, stop titles show the site's own typeface instead of Times New Roman, and the 404 has a lost duck. Evals haven't measured any of it yet.
+
 - **About Tommy, reviewed.** The page no longer tells agents to explain everything through Tommy's stack: it's background, not a limit. Agents now slow down where he's new, desktop and iOS apps, and explain how building, signing, and shipping work there. Anything that touches money gets walked through before it ships. CI with linting and a secret scan comes from the first PR, and the rest of the infrastructure comes as the project needs it.
 - **Voice, reviewed.** Agents writing as Tommy no longer invent his habits: a How I do it or "I always" line says only what he has told them, and otherwise they ask or write it as a recommendation. Made-up habits were the most common fix in the track review. Two repeats are gone, since "thinks by arguing" lives on his page and "Keep momentum" is rule 4, and "calm" is off the list of how agents talk.
 - **Writing, reviewed.** A new section, "Don't claim more than you know": "most", "never", "always", and numbers need a reason the reader could check. Overclaims were the second most common fix in the track review. The stop template now carries that review's rules, so new stops follow them: misses lead with what goes wrong for users, How I do it is what Tommy actually does, and the agent prompt is one short question.
