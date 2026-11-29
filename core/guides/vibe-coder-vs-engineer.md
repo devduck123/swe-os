@@ -22,7 +22,7 @@ Both can ship a feature in an afternoon now. The difference is the questions ask
 
 **How I do it:** I vibe code throwaway prototypes on a branch I won't merge, and get the floors right from the first commit. Before I merge, I read the agent's report and the decisions it made that I didn't, and the diff only where it touches a floor.
 
-**Ask your agent:** "Before you call this done, list every decision you made that I didn't specify, and every place this touches secrets, sign-in, money, sensitive or shared personal data, deletes, or AI that can take actions. For each one, tell me what happens when it fails halfway or someone sends something I didn't expect."
+**Ask your agent:** "What did you decide that I didn't specify, and which of it touches secrets, sign-in, money, sensitive or shared personal data, deletes, or AI that can take actions?"
 
 ## Go deeper
 

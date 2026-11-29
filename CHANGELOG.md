@@ -8,6 +8,8 @@ Projects pin a version in their `AGENTS.md`. Check here before moving to a new o
 - **Voice, reviewed.** Agents writing as Tommy no longer invent his habits: a How I do it or "I always" line says only what he has told them, and otherwise they ask or write it as a recommendation. Made-up habits were the most common fix in the track review. Two repeats are gone, since "thinks by arguing" lives on his page and "Keep momentum" is rule 4, and "calm" is off the list of how agents talk.
 - **Writing, reviewed.** A new section, "Don't claim more than you know": "most", "never", "always", and numbers need a reason the reader could check. Overclaims were the second most common fix in the track review. The stop template now carries that review's rules, so new stops follow them: misses lead with what goes wrong for users, How I do it is what Tommy actually does, and the agent prompt is one short question.
 - **Learning, reviewed.** Two repeats are gone: "thinks by arguing" lives on Tommy's page, and comparing neighboring ideas is now one bullet instead of two. Interview prep stays: knowing what you're doing, why, and the trade-offs always matters, but outside study mode the quizzing stays light.
+- **Design taste, reviewed.** The favicon and social card bullet keeps the taste, drawing both from the product's own art, and leaves exact image sizes for the agent to look up. "Plain words" links to Writing's product-copy rules instead of repeating them.
+- **Six agent prompts are one question now.** Stops 1, 8, 14, 20, 21, and 25 were reviewed before the one-question rule, so v0.10.0's notes claimed more than was true. Each is now one short question, and stop 1 keeps its full list of floors.
 
 ## v0.10.0 (2026-11-23)
 

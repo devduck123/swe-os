@@ -23,7 +23,7 @@ A website you can fix by deploying again. A desktop app lives on other people's 
 
 **How I do it:** I haven't shipped one yet. On the Mac utility I'm building, every build is signed with one stable identity. Before anyone else installs it, I'll pick a store or direct download, then add release signing, auto-update, and crash reports.
 
-**Ask your agent:** "Look up what each platform we ship on currently requires to sign a build. Set up signing and auto-update in CI, so every release is a signed build an existing install updates to. Then list every server endpoint the app calls, so we keep them working for old versions."
+**Ask your agent:** "What does each platform we ship on require to sign a build and update old installs?"
 
 ## Go deeper
 

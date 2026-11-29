@@ -22,7 +22,7 @@ An agent writes each feature from the files it reads that session. It copies the
 
 **How I do it:** I clean up when it starts hurting, with today's behavior pinned by tests first, and docs updated in the same PR as the code.
 
-**Ask your agent:** "Find duplicated helpers, unused code, and things done three different ways. Pin today's behavior with tests, then make the smallest cleanup that fixes the worst one, without changing what the app does."
+**Ask your agent:** "What's duplicated, unused, or done three ways in this app, and which one hurts most?"
 
 ## Go deeper
 

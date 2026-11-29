@@ -23,7 +23,7 @@ Two agents can finish twice the work, if you can review twice the work. They can
 
 **How I do it:** a worktree per agent that I remove when its PR merges, a fresh session for unrelated work and one session for a connected batch, auto mode for routine commands, and PRs merged one at a time.
 
-**Ask your agent:** "Before you start, check whether another agent's branch or dev server is running in this repo. Work in your own worktree on your own port, and tell me which files you'll touch."
+**Ask your agent:** "Is another agent working in this repo right now, and which files would we both touch?"
 
 ## Go deeper
 
