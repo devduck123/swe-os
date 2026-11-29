@@ -22,7 +22,7 @@ A cache saves work by keeping a copy of an answer. The cost is that the copy can
 
 **How I do it:** no cache until something is measurably slow, and none I can't explain. Nothing per-user goes to the CDN.
 
-**Ask your agent:** "List every cache this app relies on, including the framework's defaults, the CDN, and the browser. Check the current docs for the versions we use. For each, tell me what clears it when the data changes, and fix any that nothing clears."
+**Ask your agent:** "What caches does this app rely on, and what clears each one when the data changes?"
 
 ## Go deeper
 

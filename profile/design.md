@@ -29,7 +29,7 @@ What I keep noticing on sites I love:
 - **Real art.** Illustrations, icons, and graphics drawn for this product, usually as inline SVG, instead of stock images or an emoji in a circle.
 - **Motion with character.** Springy where the product is playful, smooth and quick where it's a tool. Motion explains a change: where something went, what just happened. CSS transitions first. In React, [Motion](https://motion.dev/) is the reference for springs, gestures, and exit animations.
 - **Personality in the small places.** Empty states, loading states, errors, and the 404 get the same care as the main screen, in words and in pictures.
-- **A favicon and a social card, every time.** People see both before they see the page, and a blank card makes a great site look unfinished. Draw them from the product's own art: an SVG favicon with a 180px Apple touch icon, and a 1200×630 social image with a title and description, rendered from the page so it stays in sync.
+- **A favicon and a social card, every time.** People see both before they see the page, and a blank card makes a great site look unfinished. Draw them from the product's own art, and render the social card from the page so it stays in sync.
 - **Type that fits the register.** A tool for one platform often wants that platform's own system font, with a fallback that still looks right to visitors on other platforms. Elsewhere, a display face that carries the mood, with a quiet text face doing the reading.
 
 ## No designer? Code can be your artist
@@ -52,7 +52,7 @@ Clean, cute, and accessible is where agents land by default now, and it still fe
 - **An idea I get without help.** One agent explained a product with a printed receipt, and I didn't get it. If a concept needs a caption to make sense, pick another.
 - **One metaphor, once, with the product in it.** A metaphor earns the hero, not every section. Repeat it in the roadmap, the footer, and the 404, and it turns into a theme park. If the metaphor is about the product, show the product in the picture.
 - **A bold layout.** One thing huge, scale that jumps, something that breaks the grid. Someone should recognize the page with its text blurred.
-- **Plain words.** Say what it does the way you'd tell a friend: short, specific, calm. Product copy follows [Writing](writing.md) too, so no slogans, no three-beat taglines, and no line that would fit any app. A little humor goes a long way.
+- **Plain words.** Say what it does the way you'd tell a friend, following [Writing](writing.md#write-product-copy-like-youd-say-it). A little humor goes a long way.
 
 ## Critique it before you show it
 

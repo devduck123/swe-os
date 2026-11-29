@@ -22,7 +22,7 @@ The day you share the link is the one day the most people look. Everything they 
 
 **How I do it:** a small personal project stays on Vercel, with Vercel's own analytics. Before I share the link, I check the social card, favicon, and icons on my phone, and make sure the pages are fast, responsive, and accessible.
 
-**Ask your agent:** "Before this goes public, check every page's title, description, social card, favicon, and icons on the real domain, make sure previews aren't indexed, and list every limit an announcement could hit."
+**Ask your agent:** "What will people see when they open or share this link, and what limit would an announcement hit first?"
 
 ## Go deeper
 
