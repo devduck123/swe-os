@@ -34,10 +34,10 @@ A plush toy duck in a graduation cap, drawn as a die-cut sticker.
 
 ## Assets
 
-| Asset       | File                                                                                   | Used on                                                                                                              |
-| ----------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| The duck    | `src/components/brand/Duck.astro`                                                      | Site title, landing, footer, 404, stops                                                                              |
-| Favicon     | `public/favicon.svg`                                                                   | Browser tab (a still duck)                                                                                           |
-| Share image | `public/og.png`                                                                        | Link previews (a screenshot of the hero)                                                                             |
-| Poses       | `Duck.astro`'s `pose` prop, picked per stage by `src/components/brand/StagePose.astro` | The track map on `/guides/`: reading, sketching, a wrench, a magnifier, a paper boat, a lantern, a sprout, a diploma |
-| Pond scene  | `src/components/brand/PondScene.astro`                                                 | The landing hero, at morning or night                                                                                |
+| Asset       | File                                                                                   | Used on                                                                                                                              |
+| ----------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| The duck    | `src/components/brand/Duck.astro`                                                      | Site title, landing, footer, 404, stops                                                                                              |
+| Favicon     | `public/favicon.svg`                                                                   | Browser tab (a still duck)                                                                                                           |
+| Share image | `public/og.png`                                                                        | Link previews (a screenshot of the hero)                                                                                             |
+| Poses       | `Duck.astro`'s `pose` prop, picked per stage by `src/components/brand/StagePose.astro` | The track map on `/guides/`: reading, sketching, a wrench, a magnifier, a paper boat, a lantern, a sprout, a diploma. The 404: a map |
+| Pond scene  | `src/components/brand/PondScene.astro`                                                 | The landing hero, at morning or night                                                                                                |
