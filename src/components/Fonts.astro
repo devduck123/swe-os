@@ -1,18 +1,20 @@
 ---
-// Font faces for every page. On slow connections a preload competes with the CSS and
-// delays first paint, so only the landing page preloads (its headline is the hero).
-// Measured on slow 4G: docs pages paint ~200ms sooner without preloads, with no layout shift.
+// Font faces for every page. Fraunces uses font-display: optional (see astro.config.mjs), so
+// it shows only if it's ready at first paint, and without a preload it almost never is: stop
+// pages rendered their titles in Times New Roman unless you'd come through the landing page,
+// even with the font in the disk cache. So every page preloads Fraunces. The body face swaps
+// in, so only the landing page preloads it too.
 import { Font } from 'astro:assets';
 
 interface Props {
-  /** Preload the headline and body faces for the first screen. */
+  /** Also preload the body face, for the landing page's first screen. */
   display?: boolean;
 }
 const { display = false } = Astro.props;
 const latin = [{ style: 'normal', subset: 'latin' }] as const;
 ---
 
-<Font cssVariable="--font-fraunces" preload={display ? [...latin] : false} />
+<Font cssVariable="--font-fraunces" preload={[...latin]} />
 <Font cssVariable="--font-dm-sans" preload={display ? [...latin] : false} />
 <Font cssVariable="--font-jetbrains-mono" />
 <Font cssVariable="--font-caveat" />

@@ -11,6 +11,8 @@ Projects pin a version in their `AGENTS.md`. Check here before moving to a new o
 - **Design taste, reviewed.** The favicon and social card bullet keeps the taste, drawing both from the product's own art, and leaves exact image sizes for the agent to look up. "Plain words" links to Writing's product-copy rules instead of repeating them.
 - **Six agent prompts are one question now.** Stops 1, 8, 14, 20, 21, and 25 were reviewed before the one-question rule, so v0.10.0's notes claimed more than was true. Each is now one short question, and stop 1 keeps its full list of floors.
 - **The landing page's middle, reviewed.** Stop 6's first miss is now "Logged in doesn't mean allowed", since the landing page shows that line on its own and "Logged in isn't allowed" read like you can't log in. The track section's intro reads more simply, and "Point your agent here" stays as it was.
+- **The trail, reviewed.** Two stop descriptions on the track page promised what the stops don't cover. Accessibility no longer mentions zoom or a five-minute check, and When production breaks no longer mentions debugging from evidence.
+- **Stop pages show their own typeface.** Titles on every page but the landing page rendered in Times New Roman unless you'd come through the landing page first, even with the font cached, because the heading font only shows if it's ready at first paint and only the landing page loaded it early. Every page now does. On throttled slow 4G with a cold cache, a stop page's first paint moves from about 0.98s to 1.28s, still under the 1.8s that counts as good.
 
 ## v0.10.0 (2026-11-23)
 
