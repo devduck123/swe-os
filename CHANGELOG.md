@@ -4,6 +4,9 @@ Projects pin a version in their `AGENTS.md`. Check here before moving to a new o
 
 ## Unreleased
 
+- **Eval results, recounted.** The evals README claimed SWE OS won 10 of 11 scenarios in round 4 and 9 in round 6. By its own ±0.1 noise band it won 8 and 7, and tied the rest. It costs about 3 times as much, not 2, and takes about twice as long. The README now says why to read round 6 with care: 2 reps, a noise band nobody measured, graders from the same model being graded, and results from before the November rewrites.
+- **The private-terms guard says when it isn't running.** With no `.git/info/private-terms`, the pre-commit hook used to skip the check silently. Now it warns on every commit. A new Claude Code hook also checks PR titles, bodies, comments, and release notes against the list before `gh` posts them, since the git hooks never see those.
+
 ## v0.11.0 (2026-11-28)
 
 Tommy reviewed the About me pages and the rest of the site. Agents treat his stack as background, slow down where he's new, and don't invent his habits or claim more than they know. Every agent prompt on the track is now one question, stop titles show the site's own typeface instead of Times New Roman, and the 404 has a lost duck. Evals haven't measured any of it yet.
