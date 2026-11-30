@@ -7,7 +7,7 @@ description: Who has paid for what right now, and what happens when that changes
 
 ## Minimum bar
 
-- Grant access from the payment provider's verified webhook, never from the success page or its URL. The success page only says you're confirming. A buyer who closes the tab still gets what they paid for, and someone who guesses the URL gets nothing.
+- Grant access only after your server has confirmed the payment with the provider. The verified webhook always has to do it, since a buyer who closes the tab never reaches the success page. The success page can do it too, so access is there right away, but only by asking the provider whether the session in its URL paid, never because the page loaded. Both run the same grant, and running it twice changes nothing.
 - Look up prices on the server by product ID. Never trust an amount the browser sends.
 - Give each user one customer record at the provider, save its ID on the user, and reuse it. Otherwise a second checkout makes a second customer and a second subscription.
 - Save what the provider says, like the subscription's status and when the paid period ends, and decide access from it in one place on the server.
@@ -25,7 +25,7 @@ description: Who has paid for what right now, and what happens when that changes
 
 ## Common misses
 
-- The paid plan unlocks on `/success?session_id=...`.
+- The paid plan unlocks because `/success?session_id=...` loaded, without asking the provider whether that session paid.
 - Only `checkout.session.completed` is handled, so cancelled and unpaid users keep access forever.
 - A refund or a lost dispute never removes access.
 - The price comes from a hidden form field.

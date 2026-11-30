@@ -20,7 +20,7 @@ A background job is work you promise to do later, outside the request that asked
 - **Cron is weaker than it looks.** Cron, your host calling a route on a schedule, won't retry a failed run, can fire twice, and can start before the last run ends. Make sure two runs can't take the same job, for example by marking it taken in the same statement that picks it. The route is public too, so it checks a secret first.
 - **A failure needs somewhere to land.** Count attempts, save the last error, give up after a few, and report it. A growing age on the oldest pending job is the first sign processing stopped.
 
-**How I do it:** a `jobs` table with each job's status, attempts, and last error, and a cron run every few minutes that works through what's pending. When a failure can't wait for the next run, I add a hosted job service that retries for me.
+**How I do it:** a `jobs` table with each job's status, attempts, and last error, and a cron run that works through what's pending. A free plan may run it only once a day, so when a failure can't wait for the next run, I add a hosted job service that retries for me.
 
 **Ask your agent:** "What in this app has to happen, and what happens if it runs twice or never?"
 

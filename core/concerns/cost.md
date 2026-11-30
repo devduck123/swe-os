@@ -13,7 +13,7 @@ description: What this will cost to run, where the pricing cliffs are, and what 
 
 - Bound usage: size limits, rate limits, retry caps, retention periods.
 - Estimate a normal month and a bad one, like a bot hammering your upload endpoint.
-- Set a billing alert or hard cap, and decide who gets the alert.
+- Set a hard spend cap where the provider has one. A billing alert only tells you, and the spending goes on until someone acts. Decide who gets the alerts.
 - Write down the usage level where you'd switch provider or architecture.
 
 ## Common misses

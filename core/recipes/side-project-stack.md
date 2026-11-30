@@ -28,7 +28,7 @@ This is the stack I'd use to build a real web app alone. Every piece is managed,
 
 ## Easy to miss
 
-- **A free plan can rule out what you're building.** Some hosts' free plans are non-commercial, and payments or ads count. Some run scheduled jobs (cron) only a few times a day. Check the current terms first.
+- **A free plan can rule out what you're building.** Some hosts' free plans are non-commercial, and payments or ads count. Some run scheduled jobs (cron) as rarely as once a day. Check the current terms first.
 - **Free tiers stop; paid tiers bill.** Over a free limit, a feature usually turns off until the period resets, which is an outage. On a paid plan it keeps running and billing, and only a spend cap stops it ([performance and cost](../guides/performance-and-cost.md)).
 - **Free databases meter time awake, or pause when idle.** A health check every few minutes can use up the free hours mid-month, and a quiet week can get a project paused. Know which yours does.
 - **File storage meters operations, not just bytes.** Uploads and requests for a list of your files can count against a small monthly allowance. Save each file's URL in Postgres on upload and read it from there.
