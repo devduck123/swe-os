@@ -225,3 +225,47 @@ test('the track map remembers the stops you read, until you reset it', async ({
   ).toBeVisible();
   await expect(read).toHaveCount(0);
 });
+
+// Fraunces uses font-display: optional, so without a preload a cold visit paints the fallback and
+// keeps it. That shipped once: stop titles in Times New Roman.
+test('a stop title renders in the site serif on a cold first visit', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/guides/timeouts-retries-idempotency/');
+  await page.waitForLoadState('load');
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('DOM.enable');
+  await cdp.send('CSS.enable');
+  const { root } = await cdp.send('DOM.getDocument');
+  const { nodeId } = await cdp.send('DOM.querySelector', {
+    nodeId: root.nodeId,
+    selector: 'h1',
+  });
+  const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
+  // The variable font names itself Fraunces SuperSoft.
+  for (const { familyName } of fonts) expect(familyName).toMatch(/^Fraunces\b/);
+  expect(fonts.length).toBeGreaterThan(0);
+});
+
+test('the social card still shows the landing headline', async ({ page }) => {
+  // public/og.png is a screenshot of the hero, and ogImageAlt describes it. Change the headline
+  // and this fails: retake the card and update the alt text together.
+  const { ogImageAlt } = await import('../../src/lib/share.mjs');
+  await page.goto('/');
+  const headline = (await page.locator('h1').innerText()).replace(/\s+/g, ' ');
+  expect(ogImageAlt).toContain(headline.trim());
+});
+
+test('the prompts on the landing page match the README', async ({ page }) => {
+  const readme = readFileSync('README.md', 'utf8').replace(/\s+/g, ' ');
+  const site = 'https://tommy-swe-os.vercel.app';
+  await page.goto('/');
+  const origin = new URL(page.url()).origin;
+  const prompts = await page.locator('[data-prompt]').allTextContents();
+  expect(prompts.length).toBeGreaterThan(3);
+  for (const prompt of prompts) {
+    const text = prompt.replace(/\s+/g, ' ').trim().replace(origin, site);
+    expect(readme, text).toContain(text);
+  }
+});

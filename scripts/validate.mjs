@@ -209,6 +209,16 @@ for (const file of tracked) {
   }
 }
 
+// 7. A home folder's path names whoever ran the command, and agents paste them into results.
+//    Write the path from the repo or home (~) instead.
+for (const file of tracked) {
+  const home = read(file).match(/\/(?:Users|home)\/[A-Za-z][\w.-]*\//);
+  assert(
+    !home,
+    `${file} contains a home folder path (${home?.[0]}). Write it relative to the repo, or with ~.`,
+  );
+}
+
 console.log(
   `Checked ${links} links in ${sources.length} files, ${skills.length} skills, and ${concerns.length} concerns.`,
 );

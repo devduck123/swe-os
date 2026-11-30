@@ -4,6 +4,7 @@ Projects pin a version in their `AGENTS.md`. Check here before moving to a new o
 
 ## Unreleased
 
+- **Checks for three things that slipped through.** A browser test opens a stop page cold and fails if its title renders in anything but Fraunces, which is how the Times New Roman titles shipped. Another fails when the landing headline changes but the social card's alt text doesn't, so the card gets retaken too. A third checks the landing page's prompts match the README's. The validator now rejects home folder paths in tracked files, and three old eval results that had one are scrubbed.
 - **Seven leftovers from the whole-system review.**
   - Rule 14 now allows the one direct commit start-project already made: a new repo's first.
   - build-feature's floor list says sensitive personal data, matching the concerns table.
