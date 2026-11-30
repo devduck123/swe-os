@@ -2,7 +2,7 @@
 
 ## Now
 
-**v0.11.0 released on 2026-11-28.** The site is live at https://tommy-swe-os.vercel.app, and the repo is public under MIT (code and templates) and CC BY 4.0 (writing). Maturity: prototype.
+**v0.12.0 released on 2026-11-29.** The site is live at https://tommy-swe-os.vercel.app, and the repo is public under MIT (code and templates) and CC BY 4.0 (writing). Maturity: prototype.
 
 What's in it:
 

@@ -4,6 +4,10 @@ Projects pin a version in their `AGENTS.md`. Check here before moving to a new o
 
 ## Unreleased
 
+## v0.12.0 (2026-11-29)
+
+Fixes from a review of SWE OS as a whole. The eval claims now match the round summaries: SWE OS won 8 and 7 scenarios, not 10 and 9, at about 3 times the cost. The private-terms guard warns when it isn't running and checks what `gh` posts. Four content errors are fixed. Agents read about a quarter less on a UI change, and treat the user as Tommy only when the user's own instructions say so. Evals haven't measured any of it yet.
+
 - **Agents stop treating everyone as Tommy.** The rules called his page "About the user", so anyone's agent read his background and skipped basics because he knows them. Now the profile is SWE OS's default taste for everyone, and agents treat the user as Tommy only when the user's own instructions or the project's `AGENTS.md` say so. Voice talks about "the user", and writes as Tommy only for SWE OS and his own work. Your own profile folder can be named in your agent's instructions to use it everywhere, and its page about you can have any name.
 - **Less to read per task.** Design taste now loads only for a new product, a redesign, or a landing page. A change inside an existing look follows that look, and its usability rules (contrast, reduced motion, accessible art, motion that never blocks) moved into the Accessibility and UI quality concerns. Writing no longer loads for PR descriptions, and Voice lost a list that repeated its own sections. A UI change reads about 6,000 words instead of 8,400, and a bug fix about 4,400 instead of 5,100. Evals haven't measured whether anything got worse.
 - **Eval results, recounted.** The evals README claimed SWE OS won 10 of 11 scenarios in round 4 and 9 in round 6. By its own ±0.1 noise band it won 8 and 7, and tied the rest. It costs about 3 times as much, not 2, and takes about twice as long. The README now says why to read round 6 with care: 2 reps, a noise band nobody measured, graders from the same model being graded, and results from before the November rewrites.
