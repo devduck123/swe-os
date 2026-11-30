@@ -12,7 +12,7 @@ Start with [the track](https://tommy-swe-os.vercel.app/guides/): 27 stops from "
 
 ## Use it with an agent
 
-There's nothing to install. Pick one:
+Pick one. Only the plugin installs anything:
 
 **Quick: read it from the site.** Paste this into Claude Code, Codex, Cursor, or whatever you use:
 
@@ -26,7 +26,7 @@ git clone https://github.com/devduck123/swe-os ~/swe-os
 
 > Use Tommy's SWE OS at ~/swe-os for this task. Start at skills/README.md and follow the skill that fits.
 
-**Claude Code: install the plugin.** The skills then trigger on their own, with no prompt to paste. In Claude Code, run `/plugin marketplace add devduck123/swe-os`, then `/plugin install swe-os@swe-os`. It updates when a new version is released.
+**Claude Code: install the plugin.** The skills then trigger on their own, with no prompt to paste. In Claude Code, run `/plugin marketplace add devduck123/swe-os`, then `/plugin install swe-os@swe-os`. To get new versions on their own, turn on auto-update for the swe-os marketplace in `/plugin`'s Marketplaces tab. Claude Code leaves it off for marketplaces outside Anthropic's.
 
 The agent picks a skill (shape, start, build, refactor, debug, review, explain, or learn), then loads only the concerns and guides the task needs. Start a fresh agent session for each feature: `PROJECT.md` carries the plan between sessions, and a long session re-reads everything it has done on every message. In one test build, that made the later messages cost 5–10× the early ones. Your project's own `AGENTS.md` always wins.
 
@@ -38,7 +38,7 @@ A project's `AGENTS.md` says which SWE OS version it follows, so a new release c
 - **A repo you already have:** ask the same, and say the repo exists. To do it by hand instead, copy `templates/project/` without overwriting your files. If you already have a `CLAUDE.md`, add the line `@AGENTS.md` to it, or Claude Code never reads `AGENTS.md`. If the product has no art, keep only the voice section of `docs/brand.md`.
 - **Your own voice and stack:** copy the files in [profile/](profile/tommy.md) you want to change into a folder of your own, edit them, and name that folder in your project's `AGENTS.md`, or in your agent's own instructions to use it everywhere. `voice.md` and `defaults.md` matter most, plus a page about you under any name, which replaces `tommy.md`. Anything you don't copy stays mine. Without one, agents use my taste but don't treat you as me.
 
-The pin applies when agents read the site or a clone. The plugin uses whichever version you installed.
+The pin applies when agents read a clone or GitHub's raw files at that tag, the way the template says. The site always serves the latest version, and the plugin uses whichever version you installed.
 
 ## What's inside
 

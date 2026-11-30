@@ -18,7 +18,7 @@ A mockup is one state, perfect data, one screen size, and a mouse. Real users la
 - **Phones have no hover.** A delete button that appears on hover doesn't exist on touch, and a tooltip on a disabled button never shows. The right `type` and `autocomplete` attributes, which tell the phone what a field holds, bring up the `@` key and fill a field in one tap.
 - **Your test data is too polite.** One long email with no spaces pushes the layout off-screen, and a team of 300 needs search or pages, not a longer list.
 - **Refresh shouldn't reset the screen.** Refresh, Back, and a pasted link should show the same filters, tab, search, and page. Keeping them in the URL is the usual way.
-- **The server doesn't know the user's time zone.** Format a time there and most users see one that's hours off. Store UTC, and format it where their zone is known: the browser, or a zone they saved.
+- **The server doesn't know the user's time zone.** Format a time there and most users see one that's hours off. Store past moments in UTC, and format them where their zone is known: the browser, or a zone they saved. A 9am reminder is different: store 9am and their zone, or it moves an hour when the clocks change.
 - **An optimistic update has to fail out loud.** That's showing the result before the server confirms it: fine for a like, never for money or email. If the server says no, undo it and say so, or it looks like the app ate their click.
 
 **How I do it:** before I merge, I open the preview on my phone and my desktop and click through it.
