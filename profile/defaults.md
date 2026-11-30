@@ -56,7 +56,7 @@ Free tiers are fine until they aren't. Before picking a service, find its pricin
 
 ## UI taste
 
-What I want UIs to feel like, and the rules that never bend, are in [Design taste](design.md).
+What I want a new product's UI to feel like is in [Design taste](design.md). The rules that keep any UI usable are in the [Accessibility](../core/concerns/accessibility.md) and [UI quality](../core/concerns/ui-quality.md) concerns.
 
 ## Sources
 

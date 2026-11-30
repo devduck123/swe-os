@@ -3,7 +3,7 @@ title: Tommy
 description: Who Tommy is as an engineer, what he values, and what he wants from the agents he works with.
 ---
 
-These are my preferences, not universal rules. The project, the problem, and anything I say directly win.
+These are my preferences, not universal rules. The project, the problem, and anything I say directly win. This page is about me: if you're working for someone else, it doesn't describe them.
 
 ## How I think
 
