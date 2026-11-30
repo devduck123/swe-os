@@ -4,6 +4,10 @@ Projects pin a version in their `AGENTS.md`. Check here before moving to a new o
 
 ## Unreleased
 
+## v0.13.0 (2026-11-29)
+
+Closes the gaps from a staff-engineer read of SWE OS. When production is failing for users, agents now stop the damage before they look for the cause. A change too big for one PR ships as a sequence that leaves `main` working after each step. Three new concerns cover email, sharing and teams, and admin and support. Browser tests now catch the font and social-card slips that shipped before, and the README says the plugin only updates itself if you turn that on. Evals haven't measured any of it.
+
 - **Outages stop the damage first.** "It's broken" sends agents to debug, which starts by reproducing the bug. When production is failing for users right now, debug now has them offer the fastest undo first (roll back, turn the flag off, pause the job), stop whatever is still writing, and only then look for the cause, as stop 23 teaches.
 - **Big changes ship in steps.** A change too big for one PR, like swapping the auth provider or moving databases, now gets its sequence written in `PROJECT.md` first, with each PR leaving `main` working: add the new path, move over, switch, then delete the old one last.
 - **Three new concerns: email, sharing and teams, and admin and support.** Apps with accounts run into all three, and nothing sent agents to them. Email covers the sending domain's checks, sign-in links that workplace link scanners use up, test environments emailing real people, and bounces. Sharing covers checking membership on every read, removing someone for real, invites, and the last owner. Admin covers a safe path for the first support requests, admin actions that run through the app's own code, and a log of each one. Launch now points to both.
