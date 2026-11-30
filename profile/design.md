@@ -1,10 +1,10 @@
 ---
 title: Design taste
-description: What I want UIs to feel like, the freedom agents have to get there, and the few rules that never bend.
+description: What I want a new product's UI to feel like, and the freedom agents have to get there.
 freshness: durable
 ---
 
-I don't design much by hand anymore. Agents go straight to code, and some of the best UIs I've shipped came from an agent trying something I wouldn't have thought of. So this page isn't a template. It's what I like, what separates a designed product from a vibe-coded one, and the few rules that keep a bold design usable.
+I don't design much by hand anymore. Agents go straight to code, and some of the best UIs I've shipped came from an agent trying something I wouldn't have thought of. So this page isn't a template. It's what I like, and what separates a designed product from a vibe-coded one. Read it for a new product, a redesign, or a landing page. A change inside a UI that already has a look follows that look.
 
 ## Start from what the product is
 
@@ -81,13 +81,7 @@ Whatever direction you pick, write it down as tokens in the theme file: colors f
 
 ## The rules that don't bend
 
-Expressive never costs someone the ability to use the thing.
-
-- **Contrast.** Text is at least 4.5:1 against what's behind it, large text 3:1, and a form field's edge and focus ring 3:1. Check every color pair you add, in every theme the product has.
-- **Reduced motion.** Under `prefers-reduced-motion: reduce`, keep fades and drop movement, parallax, and looping animation. Anything that moves on its own for more than five seconds gets a pause control, whether it loops or repeats a few times, and delays count.
-- **Motion never blocks.** Nobody waits for an animation to finish before they can act. UI transitions take 150 to 300ms. Animate `opacity` and `transform`, which don't make the page recompute its layout.
-- **Art is accessible and light.** A decorative graphic is hidden from screen readers (`aria-hidden="true"` or empty `alt`), and a meaningful one gets a text alternative. Inline SVG and CSS before big images and heavy animation libraries. The page's main content still loads fast on a phone.
-- **Keyboard and touch work.** Every interactive thing has a visible focus state and works by keyboard. Hover effects are a bonus, never the only way to find a control. Primary touch targets are about 44px.
+Expressive never costs someone the ability to use the thing. However bold the art and motion get, they meet [Accessibility](../core/concerns/accessibility.md) and [UI quality](../core/concerns/ui-quality.md): contrast in every theme, reduced motion, a pause for anything that moves on its own past five seconds, and a keyboard path through all of it.
 
 ## Sources
 

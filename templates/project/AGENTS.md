@@ -15,7 +15,7 @@ This project uses SWE OS <v0.0.0>. Read it from whichever source is available:
 
 Start at `skills/README.md`. Pick the matching skill and load only the concerns and guides the task needs. This file and PROJECT.md override SWE OS wherever they disagree.
 
-<Optional: "Use the profile in `<your profile folder>` instead of SWE OS's." Copy the files from SWE OS's `profile/` you want to change and edit them. `voice.md`, `defaults.md`, and `tommy.md` (who the user is) matter most. Any file the folder doesn't have falls back to SWE OS's.>
+<Optional: "Use the profile in `<your profile folder>` instead of SWE OS's." Copy the files from SWE OS's `profile/` you want to change and edit them. `voice.md` and `defaults.md` matter most, plus a page about you under any name, which replaces `tommy.md`. Any file the folder doesn't have falls back to SWE OS's. To use it in every project, name the folder in your agent's own instructions instead.>
 
 ## Commands
 

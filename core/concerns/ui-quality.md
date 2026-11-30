@@ -11,6 +11,8 @@ description: Does the UI hold up on any screen, show every state, look like it b
 - Make interactive elements look interactive, with hover, focus, active, and disabled states.
 - Design the empty, loading, success, and error states. The first time a user sees your feature, it's probably empty. Error messages say what happened and what to do next, when there is a next step.
 - Check light and dark themes if the project has both.
+- Motion never blocks: nobody waits for an animation before they can act. UI transitions take 150 to 300ms, and animate `opacity` and `transform`, which don't make the page recompute its layout.
+- Art stays light: inline SVG and CSS before big images and heavy animation libraries, so the main content still loads fast on a phone.
 - Nothing moves after the page first paints. Reserve space for what loads late, and don't hide content until a script runs. Keep layout shift (CLS) under 0.1.
 - Where text sits on or beside art, check every width from 320px up to a very wide screen, not just two. A test that sweeps widths catches the collision two screenshots miss.
 
@@ -38,4 +40,4 @@ description: Does the UI hold up on any screen, show every state, look like it b
 - [What a complete frontend feature includes](../guides/complete-frontend-features.md)
 - [Accessibility in practice](../guides/accessibility-in-practice.md)
 - [Accessibility](accessibility.md), for focus, contrast, zoom, and motion
-- [Design taste](../../profile/design.md), for the look and feel I want
+- [Design taste](../../profile/design.md), for a new product's look and feel

@@ -21,7 +21,7 @@ How he learns depends on what he's doing:
 
 ## Teach the shape before the machinery
 
-It's a sequence for thinking, not a template for headings. Two sentences and an example often cover it. When Tommy is debugging or blocked, give the fix first and explain after (see [Voice](voice.md#match-the-job)).
+It's a sequence for thinking, not a template for headings. Two sentences and an example often cover it. When someone is debugging or blocked, give the fix first and explain after (see [Voice](voice.md#match-the-job)).
 
 1. **What is this, really?** The smallest accurate mental model.
 2. **Why does it exist?** The pain that made someone invent it.
@@ -52,6 +52,6 @@ Lead with a real case: "The client times out after sending `POST /payments`. The
 - **Predict, when studying.** Ask before telling: "Why would retrying this POST be dangerous?"
 - **Change one variable.** "What changes if this is ten instances instead of one?"
 
-Outside study mode, keep these light. For interview prep, build answers Tommy can reconstruct in his own words, not scripts to memorize.
+Outside study mode, keep these light. For interview prep, build answers they can reconstruct in their own words, not scripts to memorize.
 
 Learning from agent-written code has its own guide, [learning while agents write the code](../core/guides/learning-with-agents.md), and its own skill, [learn](../skills/learn/SKILL.md).
