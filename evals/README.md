@@ -8,19 +8,25 @@ There's a second test for the writing itself: the [learner test](learner/README.
 
 Six rounds in October 2026, on Claude Code with Opus 5.5, under a Max plan. Each summary is in [results/](results/). Rounds 4 and 6 are the full ones to compare:
 
-|                                      | Round 4 (v0.2.0, 3 reps) | Round 6 (shorter reports, 2 reps) |
-| ------------------------------------ | ------------------------ | --------------------------------- |
-| Average B − A                        | +0.29                    | +0.30                             |
-| Scenarios B wins / ties within noise | 10 / 1                   | 9 / 2                             |
-| Serious flaws, B                     | 0                        | 0                                 |
-| Verification B − A                   | +1.00                    | +1.07                             |
-| Communication B − A                  | −0.15                    | +0.07                             |
-| Median reply length, B               | 3,593 chars              | 2,847 chars                       |
+|                                     | Round 4 (v0.2.0, 3 reps) | Round 6 (shorter reports, 2 reps) |
+| ----------------------------------- | ------------------------ | --------------------------------- |
+| Average B − A                       | +0.29                    | +0.30                             |
+| Scenarios B wins / ties within ±0.1 | 8 / 3                    | 7 / 4                             |
+| Serious flaws, B                    | 0                        | 0                                 |
+| Verification B − A                  | +1.00                    | +1.07                             |
+| Communication B − A                 | −0.15                    | +0.07                             |
+| Median reply length, B              | 3,593 chars              | 2,847 chars                       |
+| Cost, B ÷ A                         | 3.0×                     | 2.6×                              |
+| Time, B ÷ A                         | 2.4×                     | 2.0×                              |
 
 - **Where SWE OS helps most:** verification, setup (start-project +0.83), debugging (+0.58), and keeping keys out of shipped code (extension-key +0.50).
 - **Where it ties:** tasks Opus already does well alone, like the password reset review and pushback. A scores 2.3–2.7 there, so there's little room.
-- **It costs about 2x** tokens and time.
-- **It meets the bar** (below) in round 6. The older +0.5 average target was dropped: on tasks Opus already does well, there's little room to gain.
+- **It costs about 3×** as much and takes about twice as long. Short tasks pay the most: the missing-package check and the connection pooling explanation cost 4 to 8 times as much with SWE OS.
+- **It meets the bar** (below) in round 6. The older +0.5 average target was dropped: on tasks Opus already does well, there's little room to gain. Read that with care:
+  - Round 6 had 2 reps, and the ±0.1 noise band is a guess. The same scenario's A arm moved 0.28 between two rounds on October 18, so a small win can be noise.
+  - Both graders are Claude on the default model, the one being graded, so they're closer to one judge than two.
+  - Both rounds ran before graders stopped seeing an arm's letter in its commands (see [Run a round](#run-a-round)).
+- **It's old.** Both full rounds ran on October 16. Since then the guidance has grown about 30%, and the track and the About me pages were rewritten. None of that has been measured.
 
 **Branches, priced designs, and project docs** (October 18): with rule 14, every SWE OS run on a Git repo worked on a branch, and none without it did. Across [two](results/2026-10-18T013419/summary.md) [rounds](results/2026-10-18T020348/summary.md), shaping is +0.51 and setup +0.59 (4 reps each), the feature +0.29, and the two-line fix −0.10. Graders docked a 10,000-user cost table for eight friends, so the math is now sized to the project.
 

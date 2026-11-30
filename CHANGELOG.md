@@ -4,6 +4,8 @@ Projects pin a version in their `AGENTS.md`. Check here before moving to a new o
 
 ## Unreleased
 
+- **Eval results, recounted.** The evals README claimed SWE OS won 10 of 11 scenarios in round 4 and 9 in round 6. By its own ±0.1 noise band it won 8 and 7, and tied the rest. It costs about 3 times as much, not 2, and takes about twice as long. The README now says why to read round 6 with care: 2 reps, a noise band nobody measured, graders from the same model being graded, and results from before the November rewrites.
+- **The private-terms guard says when it isn't running.** With no `.git/info/private-terms`, the pre-commit hook used to skip the check silently. Now it warns on every commit. A new Claude Code hook also checks PR titles, bodies, comments, and release notes against the list before `gh` posts them, since the git hooks never see those.
 - **Four content fixes from the whole-system review.** Payments no longer says never to grant access from the success page: Stripe recommends it, as long as the server asks Stripe whether that session paid, with the webhook still required. Stop 15 no longer runs cron every few minutes, which a free plan like Vercel's Hobby can't do: it runs cron at most once a day. Observability now suggests error tracking and an uptime check instead of logs and a health check, matching stop 22. Cost now says a spend cap stops a bill and an alert doesn't, matching stop 24.
 
 ## v0.11.0 (2026-11-28)
