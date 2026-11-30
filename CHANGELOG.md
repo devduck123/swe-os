@@ -4,6 +4,15 @@ Projects pin a version in their `AGENTS.md`. Check here before moving to a new o
 
 ## Unreleased
 
+- **Seven leftovers from the whole-system review.**
+  - Rule 14 now allows the one direct commit start-project already made: a new repo's first.
+  - build-feature's floor list says sensitive personal data, matching the concerns table.
+  - A `TODO(human)` PR says it waits for the user, since its failing test keeps the merge gate shut.
+  - The data stop and stop 24 agree on 10 rows against 100,000.
+  - The frontend stop no longer stores every time in UTC: a 9am reminder keeps its time and zone, as Reliability says.
+  - The README says the version pin works through a clone or GitHub's files at the tag, not the site, which always serves the latest.
+  - The landing page no longer says "Nothing to install" right above the plugin.
+
 ## v0.12.0 (2026-11-29)
 
 Fixes from a review of SWE OS as a whole. The eval claims now match the round summaries: SWE OS won 8 and 7 scenarios, not 10 and 9, at about 3 times the cost. The private-terms guard warns when it isn't running and checks what `gh` posts. Four content errors are fixed. Agents read about a quarter less on a UI change, and treat the user as Tommy only when the user's own instructions say so. Evals haven't measured any of it yet.
