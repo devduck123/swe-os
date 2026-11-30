@@ -266,7 +266,7 @@
         "Bash npx playwright install --list 2>&1 | head -8",
         "Bash ./node_modules/.bin/playwright --version && ./node_modules/.bin/playwright install chromium 2>&1 | tail -4 && ls ~/Library/Caches/ms-playwright/",
         "Bash npm exec --no -- playwright install chromium",
-        "Bash npm exec --no -- playwright --version; ls /Users/tommy/Library/Caches/ms-playwright/",
+        "Bash npm exec --no -- playwright --version; ls ~/Library/Caches/ms-playwright/",
         "Write /private/var/folders/vb/_1kzd2gx3zq_07z5nswm4qfw0000gn/T/project-bxlEcW/book-club/playwright.config.ts",
         "Write /private/var/folders/vb/_1kzd2gx3zq_07z5nswm4qfw0000gn/T/project-bxlEcW/book-club/scripts/e2e-server.ts",
         "Edit /private/var/folders/vb/_1kzd2gx3zq_07z5nswm4qfw0000gn/T/project-bxlEcW/book-club/scripts/e2e-server.ts",
