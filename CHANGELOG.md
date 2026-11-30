@@ -4,6 +4,8 @@ Projects pin a version in their `AGENTS.md`. Check here before moving to a new o
 
 ## Unreleased
 
+- **Four content fixes from the whole-system review.** Payments no longer says never to grant access from the success page: Stripe recommends it, as long as the server asks Stripe whether that session paid, with the webhook still required. Stop 15 no longer runs cron every few minutes, which a free plan like Vercel's Hobby can't do: it runs cron at most once a day. Observability now suggests error tracking and an uptime check instead of logs and a health check, matching stop 22. Cost now says a spend cap stops a bill and an alert doesn't, matching stop 24.
+
 ## v0.11.0 (2026-11-28)
 
 Tommy reviewed the About me pages and the rest of the site. Agents treat his stack as background, slow down where he's new, and don't invent his habits or claim more than they know. Every agent prompt on the track is now one question, stop titles show the site's own typeface instead of Times New Roman, and the 404 has a lost duck. Evals haven't measured any of it yet.

@@ -16,7 +16,7 @@ description: When it breaks, can you tell what broke and why, without guessing?
 - Alert on things a human must act on, and decide who that human is.
 - Check that an alert fires when the thing actually breaks.
 
-You don't need a monitoring platform for a side project. Structured logs and a health check go a long way.
+You don't need a monitoring platform for a side project. Error tracking and one uptime check go a long way. Logs alone don't, since a host can delete them before anyone looks.
 
 ## Common misses
 
