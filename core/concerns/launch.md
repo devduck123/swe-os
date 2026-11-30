@@ -15,7 +15,7 @@ description: Putting a site, page, or signup in front of strangers, and what has
 ## When stakes rise
 
 - Sending email: check your setup against [Email](email.md) days before the first big send.
-- Accounts: know how people reach you when something's wrong, and how you'll handle the first requests, like "I can't sign in" or "delete my account", without editing the database by hand. See [Admin and support](admin.md).
+- Accounts: say where people reach you when something's wrong, and plan the first requests with [Admin and support](admin.md).
 - Waitlists get double opt-in: the address confirms before you send it anything else.
 - Find every limit an announcement can hit: daily email sends, function runs, database connections, model spend. Know what happens at each one.
 - Turn on auto-renew and the registrar lock for the domain.

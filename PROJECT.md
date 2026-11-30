@@ -18,7 +18,7 @@ What's in it:
 ## Next
 
 1. **Real use.** In November, a coming-soon page for a desktop tool was built by Claude Code over seven PRs and by Codex in two rounds. SWE OS made both reliable, but every taste and product call came from Tommy, and v0.6.0 shipped what the two build records taught. It moved to v0.8.0 on 2026-11-15, which fixed a stale social card description. Next: build its next real piece, the app's release setup, which tests the Desktop apps page. Then build something with data and accounts. Audit each one the same way.
-2. **Real readers.** The site now meets the Launch concern: a social card on every page, `robots.txt` pointing at the sitemap, previews kept out of search, and analytics in production builds. Tommy turns on Web Analytics in the Vercel dashboard, then shares the site with a few people who build with AI.
+2. **Real readers.** The site now meets the Launch concern: a social card on every page, `robots.txt` pointing at the sitemap, previews kept out of search, and analytics in production builds. Web Analytics is on: its script loads in production as of 2026-11-29. Next, Tommy shares the site with a few people who build with AI.
 3. **When evals resume.** They're paused for budget as of 2026-11-15, since a round costs $25 to $55. First comes the full suite at the current version, with a third arm that gets only a short "verify it, test a failure path, keep it small" prompt. Then the UI and feature scenarios again with build-feature's self-critique removed. After that: `learn`'s catch-up and own-a-piece evals, trimming the concerns README and the rules, and a rerun on each new model, deleting guidance that stops helping.
 
 ## Decisions
