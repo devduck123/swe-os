@@ -4,6 +4,8 @@ Projects pin a version in their `AGENTS.md`. Check here before moving to a new o
 
 ## Unreleased
 
+- **Checks for three things that slipped through.** A browser test opens a stop page cold and fails if its title renders in anything but Fraunces, which is how the Times New Roman titles shipped. Another fails when the landing headline changes but the social card's alt text doesn't, so the card gets retaken too. A third checks the landing page's prompts match the README's. The validator now rejects home folder paths in tracked files, and three old eval results that had one are scrubbed.
+
 ## v0.12.0 (2026-11-29)
 
 Fixes from a review of SWE OS as a whole. The eval claims now match the round summaries: SWE OS won 8 and 7 scenarios, not 10 and 9, at about 3 times the cost. The private-terms guard warns when it isn't running and checks what `gh` posts. Four content errors are fixed. Agents read about a quarter less on a UI change, and treat the user as Tommy only when the user's own instructions say so. Evals haven't measured any of it yet.
