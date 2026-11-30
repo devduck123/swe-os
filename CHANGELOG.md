@@ -11,7 +11,8 @@ Projects pin a version in their `AGENTS.md`. Check here before moving to a new o
   - The data stop and stop 24 agree on 10 rows against 100,000.
   - The frontend stop no longer stores every time in UTC: a 9am reminder keeps its time and zone, as Reliability says.
   - The README says the version pin works through a clone or GitHub's files at the tag, not the site, which always serves the latest.
-  - The landing page no longer says "Nothing to install" right above the plugin.
+  - The landing page no longer says "Nothing to install" right above the plugin, and neither does the README.
+- **The plugin doesn't update itself unless you ask.** The README said it updates on each release, but Claude Code turns auto-update off for marketplaces outside Anthropic's. It now says where to turn it on.
 
 ## v0.12.0 (2026-11-29)
 

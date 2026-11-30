@@ -12,7 +12,7 @@ Start with [the track](https://tommy-swe-os.vercel.app/guides/): 27 stops from "
 
 ## Use it with an agent
 
-There's nothing to install. Pick one:
+Pick one. Only the plugin installs anything:
 
 **Quick: read it from the site.** Paste this into Claude Code, Codex, Cursor, or whatever you use:
 
@@ -26,7 +26,7 @@ git clone https://github.com/devduck123/swe-os ~/swe-os
 
 > Use Tommy's SWE OS at ~/swe-os for this task. Start at skills/README.md and follow the skill that fits.
 
-**Claude Code: install the plugin.** The skills then trigger on their own, with no prompt to paste. In Claude Code, run `/plugin marketplace add devduck123/swe-os`, then `/plugin install swe-os@swe-os`. It updates when a new version is released.
+**Claude Code: install the plugin.** The skills then trigger on their own, with no prompt to paste. In Claude Code, run `/plugin marketplace add devduck123/swe-os`, then `/plugin install swe-os@swe-os`. To get new versions on their own, turn on auto-update for the swe-os marketplace in `/plugin`'s Marketplaces tab. Claude Code leaves it off for marketplaces outside Anthropic's.
 
 The agent picks a skill (shape, start, build, refactor, debug, review, explain, or learn), then loads only the concerns and guides the task needs. Start a fresh agent session for each feature: `PROJECT.md` carries the plan between sessions, and a long session re-reads everything it has done on every message. In one test build, that made the later messages cost 5–10× the early ones. Your project's own `AGENTS.md` always wins.
 
