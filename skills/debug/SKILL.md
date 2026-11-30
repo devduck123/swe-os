@@ -1,6 +1,6 @@
 ---
 name: debug
-description: Find and fix the cause of a bug, crash, or unexpected behavior from evidence, with a fast reproduction and a regression test. Use when something is broken or behaves strangely. Not for new features or review-only requests.
+description: Find and fix the cause of a bug, crash, or unexpected behavior from evidence, with a fast reproduction and a regression test. Use when something is broken or behaves strangely, including production failing for users right now. Not for new features or review-only requests.
 metadata:
   title: Debug
   example: 'Uploads randomly fail with a 413 in production but never locally. Use my SWE OS.'
@@ -9,6 +9,8 @@ metadata:
 # Debug
 
 Find the mechanism, prove it, then fix it. Follow the [rules for every task](../README.md#rules-for-every-task).
+
+**Production failing for users right now?** Stop the damage before you look for the cause. Find what changed last (a deploy, a flag, a job) and offer the fastest undo: roll back, turn the flag off, or pause the job. Ask "what is still writing right now?" and stop that too. Once the user says yes ([rule 5](../README.md#rules-for-every-task)), do it, confirm the damage stopped, and then start at step 1. If data is being lost, say that first. [When production breaks anyway](../../core/guides/when-production-breaks.md) explains why.
 
 ## Steps
 

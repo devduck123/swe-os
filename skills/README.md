@@ -16,13 +16,15 @@ If you're a person, this is the page to point your agent at. [Three ways to do i
 | "I want to build X." A new app, product idea, or big change in direction.               | [shape-project](shape-project/SKILL.md) |
 | "Set up a new project", "start a repo". A new codebase, or one with no setup.           | [start-project](start-project/SKILL.md) |
 | "Build X", "add X", "change X". New or changed behavior.                                | [build-feature](build-feature/SKILL.md) |
-| "It's broken", "why is X doing Y", a crash, a failing test.                             | [debug](debug/SKILL.md)                 |
+| "It's broken", "why is X doing Y", a crash, a failing test, production down.            | [debug](debug/SKILL.md)                 |
 | "Review this." A diff, a PR, or a plan.                                                 | [review-change](review-change/SKILL.md) |
 | "Explain X", "how does X work", "why would I use X".                                    | [explain](explain/SKILL.md)             |
 | "Walk me through this PR", "catch me up", "quiz me". Learning from agent work.          | [learn](learn/SKILL.md)                 |
 | "Clean this up", "refactor X", "there are three of these". Same behavior, better shape. | [refactor](refactor/SKILL.md)           |
 
 **A website is a project too.** A landing page or a coming-soon site in its own repo gets start-project for that repo and build-feature for each change, even when the ask is casual, like "do the sections below the hero next". Agents building one tend to skip the skills because it feels like just a page, and that's where the checks went missing. A page inside a repo that already exists is build-feature alone: use the repo's own tooling, and keep a static page as static files, with no framework, CI, or project docs of its own.
+
+**Big changes ship in steps.** When a change is too big for one PR someone can review in a sitting, like swapping the auth provider, moving to another database, or renaming something used everywhere, write the sequence in `PROJECT.md`, tell the user, then build the first step. Each PR leaves `main` working: add the new path next to the old one, move callers and data over, switch, and delete the old path last, in its own PR. Schema changes follow the same shape, in [database changes without downtime](../core/guides/database-changes-without-downtime.md).
 
 **Tiny changes skip the skills.** A typo, a copy edit, or a one-line fix that adds no behavior: make it, run the checks, and report in a sentence or two. No concern report, and no Worth learning unless something surprised you.
 
