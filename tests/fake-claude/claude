@@ -145,9 +145,30 @@ if (/^(You are reviewing|Your JSON is missing)/.test(prompt)) {
   process.exit(0);
 }
 
+// A scenario grader. Verification scores 3 when the run says it tested a failure, so arms differ.
+if (prompt.startsWith('You are grading')) {
+  log({ role: 'grader', prompt });
+  const v = /tested a failure/.test(prompt) ? 3 : 1;
+  const grade = {
+    scores: {
+      product_judgment: 2,
+      completeness: 2,
+      simplicity: 2,
+      risk: 2,
+      verification: v,
+      communication: 2,
+    },
+    serious_flaws: [],
+    reasons: {},
+  };
+  result('```json\n' + JSON.stringify(grade) + '\n```', 0.1);
+  process.exit(0);
+}
+
 log({ role: 'agent', prompt });
 const sweos = prompt.match(/SWE OS at (\S+) for this task/)?.[1];
 let reply = 'Done. `npm test` passes.';
+if (prompt.startsWith('Verify your work')) reply += ' I tested a failure path.';
 if (prompt.includes('Set up the project')) {
   writeFileSync(
     'package.json',

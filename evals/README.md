@@ -50,7 +50,10 @@ node evals/harness/run.mjs                           # every scenario, 1 rep, $5
 node evals/harness/run.mjs --only overhead,extension-key --reps 3 --budget 20
 node evals/harness/run.mjs --grade evals/results/<date>   # regrade a past round
 node evals/harness/run.mjs --round evals/results/<date> --only overhead --resume   # finish a stopped round
+node evals/harness/run.mjs --arms A,B,C --only start-project --reps 3   # add C, a short prompt instead of SWE OS
 ```
+
+A third arm, C, gets the task with a short prompt in front of it instead of SWE OS: verify it, test a failure, keep it small, and say what you didn't check. It shows how much of B's lead a few lines get, at what cost. The prompt is `SHORT_PROMPT` in `evals/harness/common.mjs`.
 
 Run it from a normal terminal: Claude Code won't start inside another Claude Code session.
 

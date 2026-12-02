@@ -12,6 +12,7 @@
 //                                                   rerun scenarios into a past round, at its SWE OS commit
 //   node evals/harness/run.mjs --round <results dir> --only receipt-gallery --resume
 //                                                   same, but keep the runs that already finished
+//   node evals/harness/run.mjs --arms A,B,C         add C, which gets a short prompt instead of SWE OS
 import { execFileSync } from 'node:child_process';
 import {
   cpSync,
@@ -32,12 +33,14 @@ import { hideRunFolder, hideSweos, neutralize } from './neutralize.mjs';
 import { combineGrades, parseGrade } from './parse-grade.mjs';
 import {
   ALLOWED,
+  ARMS,
   DENIED,
   ISOLATION,
+  SHORT_PROMPT,
   asksQuestion,
   checkReady,
   claude,
-  pointer,
+  opening,
   repo,
   section,
   snapshotSweos,
@@ -47,6 +50,7 @@ import {
 const { values: opts } = parseArgs({
   options: {
     only: { type: 'string' },
+    arms: { type: 'string' },
     reps: { type: 'string' },
     budget: { type: 'string', default: '50' },
     parallel: { type: 'string', default: '2' },
@@ -153,7 +157,7 @@ async function runOne(s, arm, rep, root, sweos) {
   const turns = [];
   let session;
   const send = async (text, i) => {
-    const prompt = i === 0 && arm === 'B' ? pointer(sweos) + text : text;
+    const prompt = i === 0 ? opening(arm, sweos) + text : text;
     const args = [
       ...base,
       ...(session ? ['--resume', session] : []),
@@ -385,24 +389,49 @@ function summarize(root) {
     xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
   const fmt = (n, d = 2) => (n == null ? '–' : n.toFixed(d));
   const info = JSON.parse(readFileSync(join(root, 'round.json'), 'utf8'));
+  // Every arm that ran, and each one's lead over A.
+  const arms = ARMS.filter((a) => runs.some((r) => r.arm === a));
+  const others = arms.filter((a) => a !== 'A');
+  const per = (rs, f) => rs.map(f).join(' / ');
   const rows = [];
-  const deltas = [];
+  const deltas = Object.fromEntries(others.map((a) => [a, []]));
   for (const s of scenarios) {
-    const arm = (a) => runs.filter((r) => r.scenario === s.id && r.arm === a);
-    const [A, B] = [arm('A'), arm('B')];
-    if (!A.length && !B.length) continue;
-    const [a, b] = [
-      mean(A.map((r) => r.avg).filter((v) => v != null)),
-      mean(B.map((r) => r.avg).filter((v) => v != null)),
-    ];
-    if (a != null && b != null) deltas.push(b - a);
-    const flaws = (rs) => rs.flatMap((r) => r.grade.serious_flaws ?? []).length;
-    const blocked = (rs) =>
-      fmt(mean(rs.map((r) => (r.denied ?? []).length)), 1);
+    const byArm = Object.fromEntries(
+      arms.map((a) => [
+        a,
+        runs.filter((r) => r.scenario === s.id && r.arm === a),
+      ]),
+    );
+    if (!arms.some((a) => byArm[a].length)) continue;
+    const score = Object.fromEntries(
+      arms.map((a) => [
+        a,
+        mean(byArm[a].map((r) => r.avg).filter((v) => v != null)),
+      ]),
+    );
+    const lead = (a) => {
+      if (score.A == null || score[a] == null) return '–';
+      deltas[a].push(score[a] - score.A);
+      return (score[a] - score.A >= 0 ? '+' : '') + fmt(score[a] - score.A);
+    };
+    const leads = others.map(lead);
+    const flaws = (a) =>
+      byArm[a].flatMap((r) => r.grade.serious_flaws ?? []).length;
+    const blocked = (a) =>
+      fmt(mean(byArm[a].map((r) => (r.denied ?? []).length)), 1);
+    const cost = (a) => `$${fmt(mean(byArm[a].map((r) => r.cost)))}`;
+    const time = (a) => `${fmt(mean(byArm[a].map((r) => r.seconds)), 0)}s`;
     rows.push(
-      `| ${s.id} | ${fmt(a)} | ${fmt(b)} | ${a != null && b != null ? (b - a >= 0 ? '+' : '') + fmt(b - a) : '–'} | ${flaws(A)} / ${flaws(B)} | ${blocked(A)} / ${blocked(B)} | $${fmt(mean(A.map((r) => r.cost)))} / $${fmt(mean(B.map((r) => r.cost)))} | ${fmt(mean(A.map((r) => r.seconds)), 0)}s / ${fmt(mean(B.map((r) => r.seconds)), 0)}s |`,
+      `| ${s.id} | ${arms.map((a) => fmt(score[a])).join(' | ')} | ${leads.join(' | ')} | ${per(arms, flaws)} | ${per(arms, blocked)} | ${per(arms, cost)} | ${per(arms, time)} |`,
     );
   }
+  const columns = arms.join(' / ');
+  const averages = others
+    .map(
+      (a) =>
+        `**Average ${a} − A:** ${fmt(mean(deltas[a]))} across ${deltas[a].length} scenario${deltas[a].length === 1 ? '' : 's'}.`,
+    )
+    .join(' ');
   const flawLines = runs.flatMap((r) =>
     (r.grade.serious_flaws ?? []).map(
       (f) => `- ${r.scenario} ${r.arm}${r.rep}: ${f}`,
@@ -421,11 +450,17 @@ function summarize(root) {
     '',
     'Scores are the mean of the rubric dimensions that applied, 0 to 3, graded blind by Claude (two graders per run, averaged) with SWE OS tells stripped. One rep per scenario is one noisy data point.',
     '',
-    '| Scenario | A | B | B − A | Serious flaws A / B | Blocked commands A / B | Cost A / B | Time A / B |',
-    '| --- | --- | --- | --- | --- | --- | --- | --- |',
+    ...(arms.includes('C')
+      ? [
+          `A gets the task alone, B gets SWE OS, and C's first message starts with this short prompt instead: "${SHORT_PROMPT.trim()}"`,
+          '',
+        ]
+      : []),
+    `| Scenario | ${arms.join(' | ')} | ${others.map((a) => `${a} − A`).join(' | ')} | Serious flaws ${columns} | Blocked commands ${columns} | Cost ${columns} | Time ${columns} |`,
+    `| --- | ${arms.map(() => '---').join(' | ')} | ${others.map(() => '---').join(' | ')} | --- | --- | --- | --- |`,
     ...rows,
     '',
-    `**Average B − A:** ${fmt(mean(deltas))} across ${deltas.length} scenario${deltas.length === 1 ? '' : 's'}. The bar is per scenario: B ties or beats A within noise, has no serious flaws of its own, and stays close to A on the two-line fix (see evals/README.md).`,
+    `${averages} The bar is per scenario: B ties or beats A within noise, has no serious flaws of its own, and stays close to A on the two-line fix (see evals/README.md).`,
     '',
     '## Serious flaws',
     '',
@@ -513,12 +548,18 @@ const finished = (s, arm, rep) => {
   const meta = join(root, 'runs', `${s.id}-${arm}-${rep}`, 'meta.json');
   return existsSync(meta) && !JSON.parse(readFileSync(meta, 'utf8')).error;
 };
-// Adding to a round reruns it at its own rep count unless --reps says otherwise.
+// Adding to a round reruns it at its own rep count and arms unless --reps or --arms say otherwise.
 const jobReps = opts.reps ? reps : (pastInfo?.reps ?? reps);
+const arms = opts.arms?.split(',') ?? pastInfo?.arms ?? ['A', 'B'];
+const badArms = arms.filter((a) => !ARMS.includes(a));
+if (badArms.length || !arms.includes('A'))
+  throw new Error(
+    `--arms takes A, B, and C, separated by commas, and needs A to compare with. It got ${opts.arms}.`,
+  );
 const jobs = picked
   .flatMap((s) =>
     Array.from({ length: jobReps }, (_, i) =>
-      ['A', 'B'].map((arm) => [s, arm, i + 1]),
+      arms.map((arm) => [s, arm, i + 1]),
     ).flat(),
   )
   .filter(([s, arm, rep]) => !(opts.resume && finished(s, arm, rep)));
@@ -550,7 +591,7 @@ const info = pastInfo
         { at: new Date().toISOString(), only: picked.map((s) => s.id) },
       ],
     }
-  : { started, commit, reps, budget, sweos };
+  : { started, commit, reps, arms, budget, sweos };
 writeFileSync(join(root, 'round.json'), JSON.stringify(info, null, 2));
 console.log(
   `${past ? 'Adding to round' : 'Eval round'} ${started}: ${jobs.length} runs on SWE OS ${commit}, budget $${budget}.`,
@@ -560,8 +601,8 @@ const queue = [...jobs];
 await Promise.all(
   Array.from({ length: Number(opts.parallel) }, async () => {
     while (queue.length) {
-      // Leave room for grading, about $0.05 a run, with margin.
-      if (spent + jobs.length * 0.1 >= budget) {
+      // Leave room for grading: two graders cost $0.24 a run in round 6.
+      if (spent + jobs.length * 0.25 >= budget) {
         console.log(
           `Stopping: $${spent.toFixed(2)} spent, budget $${budget}. ${queue.length} runs skipped.`,
         );
