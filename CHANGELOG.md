@@ -4,6 +4,8 @@ Projects pin a version in their `AGENTS.md`. Check here before moving to a new o
 
 ## Unreleased
 
+- **Evals compare SWE OS with a short prompt.** A third arm gets three sentences instead of SWE OS (verify it, test a failure, keep it small, say what you didn't verify). On five scenarios at v0.13.0, SWE OS led no SWE OS by +0.50 and the short prompt by +0.10. The short prompt got about 60% of the verification gain and none of the completeness, risk, or product-judgment gain. The harness also counts a round's cost from its runs and grades, so a round finished after a usage limit reports what it really spent, and its budget stop sets aside what grading really costs.
+
 ## v0.13.0 (2026-11-29)
 
 Closes the gaps from a staff-engineer read of SWE OS. When production is failing for users, agents now stop the damage before they look for the cause. A change too big for one PR ships as a sequence that leaves `main` working after each step. Three new concerns cover email, sharing and teams, and admin and support. Browser tests now catch the font and social-card slips that shipped before, and the README says the plugin only updates itself if you turn that on. Evals haven't measured any of it.

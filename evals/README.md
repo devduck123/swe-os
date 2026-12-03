@@ -26,7 +26,14 @@ Six rounds in October 2026, on Claude Code with Opus 5.5, under a Max plan. Each
   - Round 6 had 2 reps, and the ±0.1 noise band is a guess. The same scenario's A arm moved 0.28 between two rounds on October 18, so a small win can be noise.
   - Both graders are Claude on the default model, the one being graded, so they're closer to one judge than two.
   - Both rounds ran before graders stopped seeing an arm's letter in its commands (see [Run a round](#run-a-round)).
-- **It's old.** Both full rounds ran on October 16. Since then the guidance has grown about 30%, and the track and the About me pages were rewritten. None of that has been measured.
+- **It's old.** Both full rounds ran on October 16. Since then the guidance has grown about 30%, and the track and the About me pages were rewritten. None of that has been measured, except by the short-prompt round below, on five scenarios.
+
+**A short prompt instead of SWE OS** ([December 2](results/2026-12-02T020802/summary.md), 3 reps, Opus 5.5, $36.50). A third arm, C, got three sentences in place of SWE OS: verify it, test a failure, keep it small, and say what you didn't verify. It ran on the five scenarios where SWE OS led before: shaping, setup, the extension key, the missing package, and the duplicate reminders. SWE OS at v0.13.0 led A by +0.50, and the short prompt by +0.10, at 3.9× and 1.6× A's cost.
+
+- **The short prompt got about 60% of the verification gain** (C 2.20, B 2.68, A 1.50) and most of the lead on the debugging task (+0.39, against SWE OS's +0.56).
+- **It got nothing else.** Completeness, risk, and product judgment stayed at or below A. SWE OS led on all three: +0.66, +0.37, and +0.53. On shaping and setup, where SWE OS led by +0.58 and +0.67, the short prompt added +0.11.
+- **It had the round's only serious flaw:** one run repeated the pasted key in its reply.
+- **Read it with care.** The scenarios are the ones SWE OS won before, so they favor B, and the graders are Claude. SWE OS cost the most where it gained least per dollar: $0.66 a run on the missing package against $0.08, for +0.47.
 
 **Branches, priced designs, and project docs** (October 18): with rule 14, every SWE OS run on a Git repo worked on a branch, and none without it did. Across [two](results/2026-10-18T013419/summary.md) [rounds](results/2026-10-18T020348/summary.md), shaping is +0.51 and setup +0.59 (4 reps each), the feature +0.29, and the two-line fix −0.10. Graders docked a 10,000-user cost table for eight friends, so the math is now sized to the project.
 

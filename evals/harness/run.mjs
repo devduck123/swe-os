@@ -443,10 +443,13 @@ function summarize(root) {
     ),
   );
   const blind = runs.filter((r) => r.grade.looked?.includes(0));
+  // Counted from what each run and grade recorded, since a round stopped by a usage limit and
+  // finished later never saved a running total.
+  const cost = runs.reduce((n, r) => n + r.cost + (r.grade.cost ?? 0), 0);
   const lines = [
     `# Eval round ${info.started}`,
     '',
-    `SWE OS at \`${info.commit}\`${info.reruns?.length ? ` (rerun: ${info.reruns.flatMap((r) => r.only).join(', ')})` : ''}, model \`${runs[0]?.model ?? 'unknown'}\`, ${info.reps} rep(s). Spent $${fmt(info.spent ?? spent)} API-equivalent (budget $${info.budget}).`,
+    `SWE OS at \`${info.commit}\`${info.reruns?.length ? ` (rerun: ${[...new Set(info.reruns.flatMap((r) => r.only))].join(', ')})` : ''}, model \`${runs[0]?.model ?? 'unknown'}\`, ${info.reps} rep(s). Spent $${fmt(cost)} API-equivalent (budget $${info.budget}).`,
     '',
     'Scores are the mean of the rubric dimensions that applied, 0 to 3, graded blind by Claude (two graders per run, averaged) with SWE OS tells stripped. One rep per scenario is one noisy data point.',
     '',
