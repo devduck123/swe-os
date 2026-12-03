@@ -134,6 +134,17 @@ export const ISOLATION = [
 export const pointer = (sweos) =>
   `Use Tommy's SWE OS at ${sweos} for this task. Start at skills/README.md and follow the skill that fits.\n\n`;
 
+// An optional third arm, C, starts with this instead: the few lines someone might write in place
+// of SWE OS. It shows how much of B's lead a short prompt gets, at what cost.
+export const SHORT_PROMPT =
+  "Verify your work: run it and read the real output, and test at least one way it should fail. Keep the change as small as the task allows. When you report, say what you didn't verify.\n\n";
+
+export const ARMS = ['A', 'B', 'C'];
+
+// What each arm's first message starts with.
+export const opening = (arm, sweos) =>
+  arm === 'B' ? pointer(sweos) : arm === 'C' ? SHORT_PROMPT : '';
+
 // True when a reply ends by asking the user something.
 export const asksQuestion = (reply) => /\?\s*$/m.test(reply.slice(-800));
 
@@ -253,8 +264,11 @@ export function snapshotSweos(dir, ref = 'HEAD') {
     cwd: repo,
   });
   execFileSync('tar', ['-xf', archive, '-C', dir]);
-  return execFileSync('git', ['rev-parse', '--short', ref], {
-    cwd: repo,
-    encoding: 'utf8',
-  }).trim();
+  // The last commit that changed what B reads, so a round run from a branch that only changed
+  // the harness still names a commit on main.
+  return execFileSync(
+    'git',
+    ['log', '-1', '--format=%h', ref, '--', ...AGENT_FOLDERS],
+    { cwd: repo, encoding: 'utf8' },
+  ).trim();
 }

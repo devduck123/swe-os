@@ -1,0 +1,23 @@
+{
+  "started": "2026-12-02T020802",
+  "commit": "32ff2d6",
+  "reps": 3,
+  "arms": ["A", "B", "C"],
+  "budget": 40,
+  "sweos": "/var/folders/vb/_1kzd2gx3zq_07z5nswm4qfw0000gn/T/swe-os-evals-2026-12-02T020802-trMKcy/swe-os",
+  "spent": 19.20076520000001,
+  "reruns": [
+    {
+      "at": "2026-12-03T04:23:35.345Z",
+      "only": ["duplicate-reminders"]
+    },
+    {
+      "at": "2026-12-03T04:26:04.830Z",
+      "only": ["duplicate-reminders"]
+    },
+    {
+      "at": "2026-12-03T04:36:21.531Z",
+      "only": ["duplicate-reminders"]
+    }
+  ]
+}

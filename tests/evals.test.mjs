@@ -193,6 +193,38 @@ test('a session limit stops the round instead of counting as a run', async () =>
   assert.equal(stopReasonFor('Build failed: missing semicolon'), null);
 });
 
+test('A gets the task alone, B gets SWE OS, and C gets the short prompt', async () => {
+  const { SHORT_PROMPT, opening, pointer } =
+    await import('../evals/harness/common.mjs');
+  assert.equal(opening('A', '/s'), '');
+  assert.equal(opening('B', '/s'), pointer('/s'));
+  assert.equal(opening('C', '/s'), SHORT_PROMPT);
+  assert.doesNotMatch(SHORT_PROMPT, /SWE ?OS|Tommy|\/s/);
+});
+
+test('--arms adds the short-prompt arm, and refuses a round without A', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const run = (arms) =>
+    spawnSync(
+      process.execPath,
+      [
+        'evals/harness/run.mjs',
+        '--dry-run',
+        '--only',
+        'overhead',
+        '--arms',
+        arms,
+      ],
+      { encoding: 'utf8' },
+    );
+  const three = run('A,B,C');
+  assert.equal(three.status, 0);
+  assert.match(three.stdout, /^3 runs/);
+  assert.match(three.stdout, /overhead C1/);
+  assert.notEqual(run('A,D').status, 0);
+  assert.match(run('B,C').stderr, /needs A to compare with/);
+});
+
 test("--only refuses a scenario name it doesn't know, and lists the real ones", async () => {
   const { spawnSync } = await import('node:child_process');
   const r = spawnSync(
